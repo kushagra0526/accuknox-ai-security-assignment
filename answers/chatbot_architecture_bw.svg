@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <style>
+      .req  { fill:#fff; stroke:#000; stroke-width:1.3 }
+      .sec  { fill:#fff; stroke:#000; stroke-width:3.2 }
+      .dat  { fill:#fff; stroke:#000; stroke-width:1.3; stroke-dasharray:6 4 }
+      .obs  { fill:#fff; stroke:#000; stroke-width:1 }
+      .t    { font-size:15px; font-weight:600; fill:#000 }
+      .s    { font-size:12px; fill:#000 }
+      .ln   { stroke:#000; stroke-width:1.3; fill:none }
+      .lbl  { font-size:12px; fill:#000; font-style:italic }
+    </style>
+  </defs>
+  <rect width="1000" height="530" fill="#fff"/>
+
+  <!-- return path -->
+  <path class="ln" d="M885,70 V30 H85 V68" marker-end="url(#a)"/>
+  <text class="lbl" x="485" y="24" text-anchor="middle">answer with citations</text>
+
+  <!-- top row: request path -->
+  <rect class="req" x="20"  y="70" width="130" height="70" rx="8"/>
+  <text class="t" x="85" y="100" text-anchor="middle">User</text>
+  <text class="s" x="85" y="119" text-anchor="middle">web / chat / Slack</text>
+
+  <rect class="req" x="185" y="70" width="150" height="70" rx="8"/>
+  <text class="t" x="260" y="96" text-anchor="middle">API gateway</text>
+  <text class="s" x="260" y="114" text-anchor="middle">auth, tenant id</text>
+  <text class="s" x="260" y="130" text-anchor="middle">rate limits</text>
+
+  <rect class="sec" x="370" y="70" width="160" height="70" rx="8"/>
+  <text class="t" x="450" y="96" text-anchor="middle">Input guard</text>
+  <text class="s" x="450" y="114" text-anchor="middle">prompt-injection check</text>
+  <text class="s" x="450" y="130" text-anchor="middle">PII redaction, size limit</text>
+
+  <rect class="req" x="565" y="55" width="190" height="100" rx="8"/>
+  <text class="t" x="660" y="84" text-anchor="middle">Orchestrator</text>
+  <text class="s" x="660" y="104" text-anchor="middle">conversation state + memory</text>
+  <text class="s" x="660" y="120" text-anchor="middle">route: answer / retrieve / tool</text>
+  <text class="s" x="660" y="136" text-anchor="middle">prompt assembly</text>
+
+  <rect class="sec" x="790" y="70" width="190" height="70" rx="8"/>
+  <text class="t" x="885" y="96" text-anchor="middle">Output guard</text>
+  <text class="s" x="885" y="114" text-anchor="middle">citation / grounding check</text>
+  <text class="s" x="885" y="130" text-anchor="middle">PII + policy filter</text>
+
+  <line class="ln" x1="150" y1="105" x2="183" y2="105" marker-end="url(#a)"/>
+  <line class="ln" x1="335" y1="105" x2="368" y2="105" marker-end="url(#a)"/>
+  <line class="ln" x1="530" y1="105" x2="563" y2="105" marker-end="url(#a)"/>
+  <line class="ln" x1="755" y1="105" x2="788" y2="105" marker-end="url(#a)"/>
+
+  <!-- middle row -->
+  <rect class="dat" x="370" y="220" width="190" height="80" rx="8"/>
+  <text class="t" x="465" y="248" text-anchor="middle">Retrieval (RAG)</text>
+  <text class="s" x="465" y="267" text-anchor="middle">hybrid search + rerank</text>
+  <text class="s" x="465" y="283" text-anchor="middle">filtered by user's access</text>
+
+  <rect class="req" x="585" y="220" width="170" height="80" rx="8"/>
+  <text class="t" x="670" y="248" text-anchor="middle">LLM</text>
+  <text class="s" x="670" y="267" text-anchor="middle">schema-checked JSON</text>
+  <text class="s" x="670" y="283" text-anchor="middle">retries, fallback model</text>
+
+  <rect class="sec" x="780" y="220" width="200" height="80" rx="8"/>
+  <text class="t" x="880" y="248" text-anchor="middle">Tools</text>
+  <text class="s" x="880" y="267" text-anchor="middle">typed calls + risk policy</text>
+  <text class="s" x="880" y="283" text-anchor="middle">human approval if risky</text>
+
+  <line class="ln" x1="600" y1="157" x2="480" y2="218" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="ln" x1="665" y1="157" x2="668" y2="218" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="ln" x1="725" y1="157" x2="860" y2="218" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- bottom row: data -->
+  <rect class="dat" x="110" y="350" width="210" height="75" rx="8"/>
+  <text class="t" x="215" y="377" text-anchor="middle">Ingestion pipeline</text>
+  <text class="s" x="215" y="396" text-anchor="middle">parse, chunk, embed</text>
+  <text class="s" x="215" y="412" text-anchor="middle">tag source + access rules</text>
+
+  <rect class="dat" x="370" y="350" width="190" height="75" rx="8"/>
+  <text class="t" x="465" y="377" text-anchor="middle">Vector DB</text>
+  <text class="s" x="465" y="396" text-anchor="middle">embeddings + metadata</text>
+  <text class="s" x="465" y="412" text-anchor="middle">+ keyword index</text>
+
+  <rect class="dat" x="780" y="350" width="200" height="75" rx="8"/>
+  <text class="t" x="880" y="377" text-anchor="middle">Internal systems</text>
+  <text class="s" x="880" y="396" text-anchor="middle">tickets, orders, alerts</text>
+  <text class="s" x="880" y="412" text-anchor="middle">(only via tools)</text>
+
+  <line class="ln" x1="320" y1="387" x2="368" y2="387" marker-end="url(#a)"/>
+  <line class="ln" x1="465" y1="302" x2="465" y2="348" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="ln" x1="880" y1="302" x2="880" y2="348" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- legend -->
+  <rect class="req" x="590" y="356" width="16" height="12" rx="2"/><text class="s" x="614" y="367">request path</text>
+  <rect class="sec" x="590" y="380" width="16" height="12" rx="2"/><text class="s" x="614" y="391">security control</text>
+  <rect class="dat" x="590" y="404" width="16" height="12" rx="2"/><text class="s" x="614" y="415">data</text>
+
+  <!-- observability -->
+  <rect class="obs" x="20" y="465" width="960" height="50" rx="8"/>
+  <text class="t" x="40" y="495">Observability</text>
+  <text class="s" x="160" y="495">traces per turn (prompt, chunks, tool calls, tokens, latency)  ·  audit log of every action  ·  fixed eval set rerun on every change</text>
+</svg>

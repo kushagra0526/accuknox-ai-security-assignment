@@ -1,0 +1,5 @@
+__pycache__/
+*.db
+answers/response.html
+video/
+assignment_accuknox.pdf
